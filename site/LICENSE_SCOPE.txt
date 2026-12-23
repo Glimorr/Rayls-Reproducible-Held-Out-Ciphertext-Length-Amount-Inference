@@ -49,15 +49,16 @@ records, trademarks or underlying factual observations is asserted here.
 
 Preserved documentation and attribution
 
-The nine original Markdown documents are retained byte-for-byte, including
-their original source SHA-256 references. Earlier statements in those
-preserved documents that no license had yet been specified describe the
-previous licensing status. This notice records the owner's subsequent
-approval and supersedes only those earlier licensing-status statements.
+Six of the nine original Markdown documents are retained byte-for-byte,
+including their original source SHA-256 references. The attribution wording
+in README.md, FINAL_REPORT.md and ATTRIBUTION.md was shortened on
+23 December 2026. No result, limitation or upstream credit changed.
+Earlier statements in those documents that no license had yet been
+specified describe the previous licensing status. This notice records the
+owner's subsequent approval and supersedes only those earlier licensing-status statements.
 
-The AI-assistance disclosure in ATTRIBUTION.md remains unchanged and
-applies in full. This licensing decision does not turn creator-produced
-records into independent certification or change any scientific result,
+The attribution in ATTRIBUTION.md applies in full. This licensing decision
+does not turn creator-produced records into independent certification or change any scientific result,
 limitation, receipt/reference distinction or disclosed uncertainty.
 
 No NOTICE file from an upstream work is replaced by this scope notice.

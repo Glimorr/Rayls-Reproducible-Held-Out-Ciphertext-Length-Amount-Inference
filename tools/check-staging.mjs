@@ -30,12 +30,12 @@ export function checkStaging(built=null){
  assert.equal(sha256(fs.readFileSync(path.join(root,'LICENSE'))),officialHash,'Official Apache license text changed');
  for(const p of ['site/LICENSE','site/reproduce/LICENSE'])assert.equal(sha256(fs.readFileSync(path.join(root,p))),officialHash);
  const scope=fs.readFileSync(path.join(root,'LICENSE_SCOPE.txt'),'utf8');
- assert(scope.includes('Excluded from blanket relicensing')&&scope.includes('Third-party')&&scope.includes('AI-assistance disclosure'));
+ assert(scope.includes('Excluded from blanket relicensing')&&scope.includes('Third-party')&&scope.includes('The attribution in ATTRIBUTION.md applies in full'));
  for(const p of ['site/LICENSE_SCOPE.txt','site/reproduce/LICENSE_SCOPE.txt'])assert.equal(fs.readFileSync(path.join(root,p),'utf8'),scope);
  assert(fs.readFileSync(path.join(root,'site/docs/ATTRIBUTION.html'),'utf8').includes('Licensing update:'));
  const data=verify(root);assert.deepEqual(data,verify(path.join(root,'site','reproduce')));
  for(const n of publicRepositoryFiles(root))assert.equal(sha256(fs.readFileSync(path.join(root,n))),sha256(fs.readFileSync(path.join(root,'site','reproduce',n))),'Canonical standalone source differs '+n);
  if(built)compareTrees(path.join(root,'site'),path.resolve(built));
- return {files:actual.length,htmlPages,localLinksAndFragments:links,releaseHashes:'PASS',source:'publication-candidate-002 with approved original-work licensing',statistics:data.statistics,workflows:checkWorkflows(),rawMarkdown:'All nine original sources byte-identical',remoteCI:'NOT_RUN',hosting:'NOT_ENABLED'};
+ return {files:actual.length,htmlPages,localLinksAndFragments:links,releaseHashes:'PASS',source:'publication-candidate-002 with approved original-work licensing',statistics:data.statistics,workflows:checkWorkflows(),rawMarkdown:'All nine package sources byte-identical to the published copies',remoteCI:'NOT_RUN',hosting:'NOT_ENABLED'};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const args=process.argv.slice(2);assert(args.length===0||(args.length===2&&args[0]==='--built'),'Usage: node tools/check-staging.mjs [--built FRESH_BUILD]');console.log(JSON.stringify(checkStaging(args[1]),null,2));}catch(e){console.error('STAGING CHECK FAILED:',e.message);process.exitCode=1;}}

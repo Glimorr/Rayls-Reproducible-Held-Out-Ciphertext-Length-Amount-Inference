@@ -21,7 +21,7 @@ export function writeAuditOutputs(target,root,r){
  const write=(n,b)=>fs.writeFileSync(path.join(target,n),b,{flag:'wx'});
  write('LICENSE',fs.readFileSync(path.join(root,'LICENSE')));
  write('LICENSE_SCOPE.txt',fs.readFileSync(path.join(root,'LICENSE_SCOPE.txt')));
- write('licensing.html',page('Licensing scope','<p><a href="index.html">Research website</a></p><h1>Licensing scope</h1><p><a href="LICENSE">Official Apache License 2.0 text</a> · <a href="LICENSE_SCOPE.txt">Scope notice (text)</a> · <a href="docs/ATTRIBUTION.html">Attribution and AI assistance</a></p><section><pre>'+esc(fs.readFileSync(path.join(root,'LICENSE_SCOPE.txt'),'utf8'))+'</pre></section>'));
+ write('licensing.html',page('Licensing scope','<p><a href="index.html">Research website</a></p><h1>Licensing scope</h1><p><a href="LICENSE">Official Apache License 2.0 text</a> · <a href="LICENSE_SCOPE.txt">Scope notice (text)</a> · <a href="docs/ATTRIBUTION.html">Attribution</a></p><section><pre>'+esc(fs.readFileSync(path.join(root,'LICENSE_SCOPE.txt'),'utf8'))+'</pre></section>'));
  write('trial-evidence.json',JSON.stringify(r.transactionAudit,null,2)+'\n');write('trial-evidence.csv',tableCSV(r.transactionAudit));
  const versions=JSON.parse(fs.readFileSync(path.join(root,'runtime-host-snapshot.json'),'utf8'));
  write('topology.html',topologyPage(r.topology,versions));

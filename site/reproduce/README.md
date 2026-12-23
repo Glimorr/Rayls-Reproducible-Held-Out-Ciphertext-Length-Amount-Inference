@@ -34,7 +34,7 @@ The analysis reads saved files. It does not access Docker, a blockchain, an envi
 - [Transaction audit guide](TRANSACTION_AUDIT_GUIDE.md): status semantics, missing fields and verification levels.
 - [Source provenance](SOURCE_PROVENANCE.md) and [runtime matrix](CURRENT_VS_HISTORICAL_RUNTIME_MATRIX.md): checkout identities, captured analysis-host versions and unverified deployment mappings.
 - [Package contents](PACKAGE_CONTENTS.md): exact reproduction inputs.
-- [Attribution and AI assistance](ATTRIBUTION.md).
+- [Attribution](ATTRIBUTION.md).
 
 The transaction table preserves receipt statuses, reference statuses and T01 legacy statuses separately. Missing per-trial receipt statuses and before/after balances remain null. Full raw transaction receipts and calldata reconstruction are not available.
 

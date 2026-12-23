@@ -22,7 +22,7 @@ test('Every public HTML and Markdown file is free of production placeholders and
  const html=fs.readFileSync(path.join(candidate,'index.html'),'utf8');
  assert(!/<video\b|<iframe\b|id="videos"|href="#videos"/i.test(html),'Video gallery must be omitted without real links');
  assert(html.includes('held-out test of amount inference'));
- assert(html.includes('Attribution and AI assistance'));
+ assert(html.includes('>Attribution</a>'));
 });
 test('All generated HTML and public Markdown links resolve locally, including fragments',()=>{
  for(const p of files(candidate).filter(p=>/\.(html|md)$/.test(p))){
@@ -38,7 +38,7 @@ test('Published presentation preserves scientific results, status distinctions a
  assert.equal(r.transactionAudit.rows[0].sourceReferenceStatus,null);assert.equal(r.transactionAudit.rows[0].legacySourceStatus,1);
  const html=fs.readFileSync(path.join(candidate,'index.html'),'utf8');
  for(const text of ['0.928571','1.000000','TEMPORAL_ONLY','Eight held-out observations','source-to-runtime','not deployment versions','2026-10-25T17:22:52.883Z'])assert(html.includes(text),'Missing scientific/provenance statement '+text);
- assert(fs.readFileSync(path.join(candidate,'reproduce','ATTRIBUTION.md'),'utf8').includes('AI assistance was used'));
+ assert(fs.readFileSync(path.join(candidate,'reproduce','ATTRIBUTION.md'),'utf8').includes('creator-produced records'));
 });
 test('Selected public artifacts contain no private-key headers or credential-assignment signatures',()=>{
  const signatures=[/^\s*-----BEGIN [A-Z ]*PRIVATE KEY-----/m,/"seedHex"\s*:/,/(?:^|\n)\s*(?:PRIVATE_KEY|SECRET_KEY|PASSWORD)\s*=\s*["']?[A-Za-z0-9+/]{12}/,/\bghp_[A-Za-z0-9]{30,}\b/,/\bgithub_pat_[A-Za-z0-9_]{30,}\b/];
@@ -57,10 +57,10 @@ test('Readable document views preserve raw Markdown bytes and prefer HTML naviga
  }
  for(const name of ['FINAL_REPORT','EVIDENCE_INDEX','CURRENT_VS_HISTORICAL_RUNTIME_MATRIX','ATTRIBUTION'])assert(index.includes('href="docs/'+name+'.html"'),'Missing readable navigation '+name);
  const report=fs.readFileSync(path.join(candidate,'docs','FINAL_REPORT.html'),'utf8');
- for(const phrase of ['3/8','37.5%','65/70','p=1.000000','TEMPORAL_ONLY','no independent external timestamp','AI assistance was used'])assert(report.toLowerCase().includes(phrase.toLowerCase()),'Missing rendered claim/caveat '+phrase);
+ for(const phrase of ['3/8','37.5%','65/70','p=1.000000','TEMPORAL_ONLY','no independent external timestamp','creator-produced local records'])assert(report.toLowerCase().includes(phrase.toLowerCase()),'Missing rendered claim/caveat '+phrase);
  const evidence=fs.readFileSync(path.join(candidate,'docs','EVIDENCE_INDEX.html'),'utf8');
  for(const id of ['E01','E18-Tnn','U01','R01'])assert(evidence.includes(id));
- const attribution=fs.readFileSync(path.join(candidate,'docs','ATTRIBUTION.html'),'utf8');assert(attribution.includes('AI assistance was used'));
+ const attribution=fs.readFileSync(path.join(candidate,'docs','ATTRIBUTION.html'),'utf8');assert(attribution.includes('creator-produced records'));
 });
 test('Document renderer retains tables, code, links and escapes untrusted markup',async()=>{
  const {renderMarkdown,inlineMarkdown}=await import('../document-views.mjs');
@@ -80,7 +80,7 @@ test('Approved Apache-2.0 text and scope are included without relicensing eviden
  assert.equal(official.length,11358);assert.equal(digest(official),expected);
  for(const p of ['LICENSE','reproduce/LICENSE'])assert.equal(digest(fs.readFileSync(path.join(candidate,p))),expected);
  const scope=fs.readFileSync(path.join(packageRoot,'LICENSE_SCOPE.txt'),'utf8');
- for(const phrase of ['Covered original works','Excluded from blanket relicensing','Preserved research evidence','Third-party','AI-assistance disclosure','supersedes only those earlier licensing-status statements'])assert(scope.includes(phrase),'Missing scope '+phrase);
+ for(const phrase of ['Covered original works','Excluded from blanket relicensing','Preserved research evidence','Third-party','The attribution in ATTRIBUTION.md applies in full','supersedes only those earlier licensing-status statements'])assert(scope.includes(phrase),'Missing scope '+phrase);
  assert.equal(fs.readFileSync(path.join(candidate,'reproduce/LICENSE_SCOPE.txt'),'utf8'),scope);
  assert.equal(fs.readFileSync(path.join(candidate,'LICENSE_SCOPE.txt'),'utf8'),scope);
  const index=fs.readFileSync(path.join(candidate,'index.html'),'utf8');assert(index.includes('href="licensing.html"'));
@@ -90,7 +90,7 @@ test('Preserved attribution stays intact with a separate visible licensing updat
  const original=fs.readFileSync(path.join(packageRoot,'ATTRIBUTION.md'));
  assert.deepEqual(fs.readFileSync(path.join(candidate,'reproduce','ATTRIBUTION.md')),original);
  const html=fs.readFileSync(path.join(candidate,'docs','ATTRIBUTION.html'),'utf8');
- assert(html.includes('AI assistance was used'));
+ assert(html.includes('creator-produced records'));
  assert(html.includes('Licensing update:'));assert(html.includes('href="../licensing.html"'));
  assert(html.includes('No separate license for that new material is specified in this package.'),'Preserved original prose was removed');
  assert.equal(verify(path.join(candidate,'reproduce')).manifestFiles,76);

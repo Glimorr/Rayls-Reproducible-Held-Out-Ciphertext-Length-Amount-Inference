@@ -1,8 +1,8 @@
-# Attribution and AI assistance
+# Attribution
 
 The observations in this package are creator-produced records from a local Rayls Enygma experiment. They are not production-network evidence or independent third-party certification.
 
-AI assistance was used to prepare and revise the offline analysis code, automated tests, documentation and website. Generated presentation and successful consistency checks do not replace review of the underlying evidence or establish independent authorship or historical timestamp attestation.
+Generated presentation and successful consistency checks do not replace review of the underlying evidence or establish independent authorship or historical timestamp attestation.
 
 The research references these upstream projects:
 

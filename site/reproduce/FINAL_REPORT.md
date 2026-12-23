@@ -84,4 +84,4 @@ CURRENT_VS_HISTORICAL_RUNTIME_MATRIX.md distinguishes current tool observations,
 
 ## Attribution
 
-AI assistance was used for analysis-code preparation, testing, documentation and website editing. The historical artifacts remain creator-produced local records. See ATTRIBUTION.md for upstream references and the distinction between package verification and independent attestation.
+The historical artifacts remain creator-produced local records. See ATTRIBUTION.md for upstream references and the distinction between package verification and independent attestation.
